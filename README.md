@@ -1,6 +1,6 @@
 <!-- Profile Header -->
 <h1 align="center">Hi 👋, I'm Noctzx</h1>
-<h3 align="center">A newbie developer</h3>
+<h3 align="center">A newbie Web Developer</h3>
 
 ---
 
