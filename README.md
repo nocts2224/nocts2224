@@ -1,60 +1,40 @@
-<!-- Profile Header -->
-<h1 align="center">Hi 👋, I'm Noctzx</h1>
-<h3 align="center">A newbie Web Developer</h3>
+name: Update README cards
 
----
+on:
+  schedule:
+    - cron: "17 0 * * *" # once a day
+  workflow_dispatch: # lets you run it by hand
 
-<!-- GitHub Trophies -->
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=nocts2224&theme=onedark&margin-w=10&margin-h=10&no-frame=true#gh-dark-mode-only" alt="GitHub Trophies" />
-</p>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
----
+    steps:
+      - uses: actions/checkout@v6
 
-<!-- GitHub Stats -->
-<p align="center">
-  <img height="180em" src="https://github-readme-stats.vercel.app/api?username=nocts2224&show_icons=true&theme=onedark&hide_border=true#gh-dark-mode-only" alt="GitHub Stats" />
-  <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nocts2224&layout=compact&theme=onedark&hide_border=true#gh-dark-mode-only" alt="Top Languages" />
-</p>
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=nocts2224&show_icons=true&theme=onedark&hide_border=true&include_all_commits=true
+          path: profile/stats.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
 
----
+      - name: Top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=nocts2224&layout=compact&theme=onedark&hide_border=true&langs_count=8
+          path: profile/top-langs.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
 
-<!-- GitHub Streak Stats -->
-<p align="center">
- <img src="https://streak-stats.demolab.com?user=nocts2224&theme=onedark&hide_border=true" />
-</p>
-
----
-
-<!-- Skills Section -->
-### 🧠 Skills
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/Livewire-%23EB5286.svg?style=for-the-badge&logoColor=white" alt="Livewire" />
-  <img src="https://img.shields.io/badge/Vue.js-%234FC08D.svg?style=for-the-badge&logo=vue.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/and_more-555555?style=for-the-badge" />
-</p>
-
----
-
-<!-- Contact -->
-### 📫 Connect with me:
-<p align="center">
-  <a href="https://www.facebook.com/profile/LJ Lumantas" target="_blank">
-    <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
-  </a>
-  <a href="mailto:ljgabrielle2224@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
-
----
-
-<!-- Footer -->
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=nocts2224&label=Profile%20Views&color=blue&style=flat-square" alt="Profile views" />
-</p>
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git diff --cached --quiet || (git commit -m "Update README cards" && git push)
