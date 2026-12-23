@@ -48,7 +48,7 @@
 ### 📫 Connect with me
 
 <p align="center">
-  <a href="https://www.facebook.com/YOUR_FACEBOOK_USERNAME">
+  <a href="https://www.facebook.com/Altair2215">
     <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
   </a>
   <a href="mailto:ljgabrielle2224@gmail.com">
